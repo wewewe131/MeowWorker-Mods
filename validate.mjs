@@ -1,7 +1,7 @@
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
-const path = process.argv[2] ?? 'mods.json';
+const path = process.argv[2] ?? "mods.json";
 const data = readFileSync(path);
 assert(data.length <= 2 * 1024 * 1024);
 const { version, mods, ...extra } = JSON.parse(data);
@@ -11,17 +11,32 @@ assert(Array.isArray(mods) && mods.length <= 5000);
 const repos = new Set();
 for (const { gameId, repository, summary, release, ...rest } of mods) {
   assert.deepEqual(rest, {});
-  assert(typeof gameId === 'string' && /^[a-z0-9][a-z0-9._-]{0,95}$/.test(gameId));
-  assert(typeof repository === 'string' && /^https:\/\/github\.com\/[a-z0-9][a-z0-9-]{0,38}\/(?!\.{1,2}$)[\w.-]{1,100}$/i.test(repository) && !/\.git$/i.test(repository));
-  assert(!repos.has(repository.toLowerCase()), 'Duplicate project');
+  assert(typeof gameId === "string" && /^[a-z0-9][a-z0-9._-]{0,95}$/.test(gameId));
+  assert(
+    typeof repository === "string" &&
+      /^https:\/\/github\.com\/[a-z0-9][a-z0-9-]{0,38}\/(?!\.{1,2}$)[\w.-]{1,100}$/i.test(
+        repository,
+      ) &&
+      !/\.git$/i.test(repository),
+  );
+  assert(!repos.has(repository.toLowerCase()), "Duplicate project");
   repos.add(repository.toLowerCase());
-  assert(typeof summary === 'string' && summary.trim() && summary.length <= 240 && !/\p{C}/u.test(summary));
+  assert(
+    typeof summary === "string" &&
+      summary.trim() &&
+      summary.length <= 240 &&
+      !/\p{C}/u.test(summary),
+  );
   if (release === undefined) continue;
   const { tag, file, size, sha256, ...unknown } = release;
   assert.deepEqual(unknown, {});
-  assert(typeof tag === 'string' && /^[\w+-][\w.+-]{0,99}$/.test(tag));
-  assert(typeof file === 'string' && /^[\w-][\w.+-]{0,190}\.(zip|jar|dll|tmod)$/i.test(file) && !/^(con|prn|aux|nul|[lc]pt\d|com\d)\./i.test(file));
+  assert(typeof tag === "string" && /^[\w+-][\w.+-]{0,99}$/.test(tag));
+  assert(
+    typeof file === "string" &&
+      /^[\w-][\w.+-]{0,190}\.(zip|jar|dll|tmod)$/i.test(file) &&
+      !/^(con|prn|aux|nul|lpt\d|com\d)\./i.test(file),
+  );
   assert(Number.isSafeInteger(size) && size > 0 && size <= 2147483648);
-  assert(typeof sha256 === 'string' && /^[a-f0-9]{64}$/.test(sha256));
+  assert(typeof sha256 === "string" && /^[a-f0-9]{64}$/.test(sha256));
 }
-console.log('Validated projects', mods.length);
+console.log("Validated projects", mods.length);
