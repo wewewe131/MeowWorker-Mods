@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "pluginId": "tower-review-book",
+      "repository": "https://github.com/wewewe131/meowworker-neon-spire",
+      "summary": "爬塔复盘本 · 在本机记录《杀戮尖塔》每局的角色、进阶、流派和种子，按胜负筛选，自动统计胜率。",
+      "release": {
+        "tag": "v1.0.0",
+        "file": "tower-review-book-1.0.0.zip",
+        "size": 4149,
+        "sha256": "cea9f497b52ed9c76b3ad7720b78f8a535d99fce353646aa9679db8eee4859df"
+      }
+    }
+  ]
 }
