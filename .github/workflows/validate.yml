@@ -1,0 +1,27 @@
+name: Validate public index
+on:
+  pull_request:
+    paths: [mods.json]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+      - name: Check the proposed JSON with the trusted validator
+        env:
+          PR: ${{ github.event.number }}
+        run: |
+          if [ -n "$PR" ]; then
+            git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
+            git show FETCH_HEAD:mods.json > candidate.json
+            node validate.mjs candidate.json
+          else
+            node validate.mjs
+          fi

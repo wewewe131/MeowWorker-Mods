@@ -1,0 +1,42 @@
+name: 申请收录、更新或下架
+description: 提交作者仓库地址、游戏和简介
+title: "[ModHub] "
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: 申请类型
+      options: [收录, 更新, 下架]
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub 公开仓库地址
+      placeholder: https://github.com/OWNER/REPO
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: 游戏名称或 ModHub 游戏编号
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 作品简介
+      description: 说明功能、适用版本和所需依赖。请勿填写任何凭据。
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: 推荐的正式版本和包名
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 权限确认
+      options:
+        - label: 我是作者或已获得相应的发布授权
+          required: true
