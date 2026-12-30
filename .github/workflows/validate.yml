@@ -1,7 +1,7 @@
 name: Validate public index
 on:
   pull_request:
-    paths: [mods.json]
+    paths: [mods.json, plugins.json]
   push:
     branches: [main]
 permissions:
@@ -22,6 +22,9 @@ jobs:
             git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
             git show FETCH_HEAD:mods.json > candidate.json
             node validate.mjs candidate.json
+            git show FETCH_HEAD:plugins.json > candidate-plugins.json
+            node validate.mjs --plugins candidate-plugins.json
           else
             node validate.mjs
+            node validate.mjs --plugins
           fi

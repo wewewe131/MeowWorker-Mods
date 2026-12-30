@@ -1,0 +1,42 @@
+name: 申请收录、更新或下架 MeowWorker 插件
+description: 提交原生插件的公开仓库、清单 ID 和简介
+title: "[Plugin] "
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: 申请类型
+      options: [收录, 更新, 下架]
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub 公开仓库地址
+      placeholder: https://github.com/OWNER/REPO
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: plugin.json 中的 id
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 插件简介
+      description: 说明功能、适用范围和所需权限。请勿填写签名私钥或其他凭据。
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: 推荐的正式版本和签名 ZIP 文件名
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 权限确认
+      options:
+        - label: 我是作者或已获得相应的发布授权
+          required: true

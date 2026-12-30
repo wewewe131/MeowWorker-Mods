@@ -2,7 +2,9 @@
 
 ModHub 的公开实验目录。这里仅保存项目地址、游戏编号、简介和经过确认的版本信息。作品由作者自己发布，玩家从作者的 GitHub Releases 下载。
 
-## 投稿
+**发布 MeowWorker 插件** 请看[插件投稿指南](./PLUGINS.md)和[插件索引](./plugins.json)。插件商店与 ModHub 分开审核和展示。
+
+## Mod 投稿
 
 1. 把自己的 Mod 放在公开 GitHub 仓库中，在 README 写明适用游戏、版本、加载器、依赖和许可。
 2. 在仓库的 **Releases → Draft a new release** 中创建标签，附上实际安装包并发布正式版本。请上传 ZIP、JAR、TMOD 或 DLL，GitHub 自动生成的源码压缩包不能用作安装包。
