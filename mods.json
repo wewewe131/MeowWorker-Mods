@@ -10,7 +10,12 @@
         "size": 20523,
         "sha256": "1da8d1da5f6e0ebb9de75c150a02d84ea9ab04ac05dfff1193775858a2b0296f"
       },
-      "summary": "加入如意金箍棒、芭蕉扇、筋斗云、九齿钉耙、蟠桃与紧箍咒等西游记神兵法宝，均可在工作台合成。"
+      "summary": "加入如意金箍棒、芭蕉扇、筋斗云、九齿钉耙、蟠桃与紧箍咒等西游记神兵法宝，均可在工作台合成。",
+      "name": "西游记",
+      "author": "Anonymous",
+      "icon": "icon.png",
+      "loader": "tModLoader",
+      "dependencies": []
     },
     {
       "gameId": "steam-2868840",
@@ -21,7 +26,11 @@
         "file": "sts2-spire-startup-note-1.0.0.zip",
         "size": 4375,
         "sha256": "0efd11e23dd2fc3fb66c0b3051ee050cc6d70357a21a16d8d16c75f36989f03a"
-      }
+      },
+      "name": "尖塔启动便签",
+      "author": "SpireStartupNote",
+      "loader": "native",
+      "dependencies": []
     }
   ]
 }
