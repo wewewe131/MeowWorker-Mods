@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, renameSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const plugins = process.argv[2] === "--plugin";
-const [id, input, summary, name] = process.argv.slice(plugins ? 3 : 2);
+const [id, input, summary, name, metadataFile] = process.argv.slice(plugins ? 3 : 2);
 const collection = plugins ? "plugins" : "mods";
 const path = collection + ".json";
 const extension = plugins ? /\.zip$/i : /\.(zip|jar|dll|tmod)$/i;
@@ -43,7 +43,12 @@ if (existing) {
   rows.splice(rows.indexOf(existing), 1);
 }
 const identity = plugins ? { pluginId: id } : { gameId: id };
-rows.push({ ...identity, repository, summary: summary.trim(), release });
+// A different release may need a different loader and dependencies.
+const metadata = !plugins && metadataFile ? JSON.parse(readFileSync(metadataFile, "utf8")) : {};
+assert(metadata && typeof metadata === "object" && !Array.isArray(metadata));
+assert(Object.keys(metadata).every((key) => ["name", "author", "icon", "loader", "dependencies"].includes(key)));
+const previous = existing?.release?.sha256 === release.sha256 && existing.release.tag === tag ? existing : {};
+rows.push({ ...previous, ...identity, repository, summary: summary.trim(), release, ...metadata });
 rows.sort((a, b) => a.repository.localeCompare(b.repository));
 writeFileSync("candidate.json", JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
 try {
