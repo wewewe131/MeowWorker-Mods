@@ -13,8 +13,23 @@ assert(Array.isArray(entries) && entries.length <= 5000);
 const repos = new Set();
 const ids = new Set();
 const key = plugins ? "pluginId" : "gameId";
+function label(value, max = 256) {
+  assert(typeof value === "string" && value.trim() && value.trim().length <= max && !/\p{C}/u.test(value.trim()));
+}
+function validateModFields({ name, author, icon, loader, dependencies, ...unknown }) {
+  assert.deepEqual(unknown, {});
+  if (name !== undefined) label(name);
+  if (author !== undefined) label(author);
+  if (icon !== undefined) assert.equal(icon, "icon.png");
+  if (loader !== undefined) label(loader, 100);
+  if (dependencies !== undefined) {
+    assert(Array.isArray(dependencies) && dependencies.length <= 512);
+    for (const dependency of dependencies) label(dependency);
+  }
+}
 for (const { [key]: id, repository, summary, release, ...rest } of entries) {
-  assert.deepEqual(rest, {});
+  if (plugins) assert.deepEqual(rest, {});
+  else validateModFields(rest);
   assert(typeof id === "string");
   if (plugins) {
     assert(id.length <= 64 && /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id), "Invalid plugin ID");
