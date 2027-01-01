@@ -1,4 +1,16 @@
 {
   "version": 1,
-  "mods": []
+  "mods": [
+    {
+      "gameId": "terraria",
+      "repository": "https://github.com/wewewe131/mod-e6b75da9",
+      "summary": "加入如意金箍棒、芭蕉扇、筋斗云、九齿钉耙、蟠桃与紧箍咒等西游记神兵法宝，均可在工作台合成。",
+      "release": {
+        "tag": "v0.2",
+        "file": "mod-e6b75da9-0.2.zip",
+        "size": 20523,
+        "sha256": "1da8d1da5f6e0ebb9de75c150a02d84ea9ab04ac05dfff1193775858a2b0296f"
+      }
+    }
+  ]
 }
